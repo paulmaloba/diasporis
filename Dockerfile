@@ -1,11 +1,23 @@
-FROM pytorch/pytorch:2.1.0-runtime-cuda12.1-runtime
+FROM python:3.11-slim
 
 WORKDIR /app
 
-COPY . .
+COPY backend/requirements.txt backend/requirements.txt
 
-RUN cd backend && pip install --no-cache-dir -r requirements.txt
+# CPU-only PyTorch (500MB vs 4GB+)
+RUN pip install --no-cache-dir \
+    fastapi==0.104.1 \
+    uvicorn==0.24.0 \
+    python-multipart==0.0.6 \
+    pillow==10.1.0 \
+    opencv-python-headless==4.8.1.78 \
+    numpy==1.26.2 \
+    transformers==4.35.2 \
+    torch==2.1.0+cpu \
+    --index-url https://download.pytorch.org/whl/cpu
 
-EXPOSE $PORT
+COPY backend/ backend/
+
+EXPOSE 8000
 
 CMD ["sh", "-c", "cd backend && uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}"]
