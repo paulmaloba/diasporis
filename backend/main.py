@@ -2,6 +2,7 @@ from fastapi import FastAPI, File, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from detector import DiasporisDetector
 import uvicorn
+import os
 
 app = FastAPI(title="Diasporis MVP")
 
@@ -48,5 +49,16 @@ async def health_check():
     return {"status": "healthy", "version": "0.1.0-alpha"}
 
 
+# if __name__ == "__main__":
+#     uvicorn.run(app, host="0.0.0.0", port=8000)
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    # Railway provides PORT environment variable
+    # Default to 8000 for local development
+    port = int(os.environ.get("PORT", 8000))
+
+    uvicorn.run(
+        app,
+        host="0.0.0.0",
+        port=port,
+        log_level="info"
+    )
