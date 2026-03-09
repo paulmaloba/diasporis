@@ -4,7 +4,7 @@ WORKDIR /app
 
 COPY backend/requirements.txt backend/requirements.txt
 
-# CPU-only PyTorch (500MB vs 4GB+)
+# Step 1: Install regular packages from PyPI
 RUN pip install --no-cache-dir \
     fastapi==0.104.1 \
     uvicorn==0.24.0 \
@@ -12,7 +12,10 @@ RUN pip install --no-cache-dir \
     pillow==10.1.0 \
     opencv-python-headless==4.8.1.78 \
     numpy==1.26.2 \
-    transformers==4.35.2 \
+    transformers==4.35.2
+
+# Step 2: Install PyTorch from CPU-only repo
+RUN pip install --no-cache-dir \
     torch==2.1.0+cpu \
     --index-url https://download.pytorch.org/whl/cpu
 
