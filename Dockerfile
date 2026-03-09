@@ -1,4 +1,4 @@
-FROM python:3.11-slim
+FROM pytorch/pytorch:2.1.0-runtime-cuda12.1-runtime
 
 WORKDIR /app
 
